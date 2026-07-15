@@ -1,0 +1,194 @@
+﻿@model IEnumerable<EcommerceApp.ViewModel.CartItemViewModel>
+
+@{
+    ViewData["Title"] = "My Cart";
+    decimal grandTotal = Model?.Sum(x => x.TotalPrice) ?? 0;
+}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-4">My Cart</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center bg-white shadow-sm rounded p-5">
+
+            <h4>Your cart is empty</h4>
+
+            <p class="text-muted">
+                Add some products to your cart.
+            </p>
+
+            <a asp-controller="User"
+               asp-action="Index"
+               class="btn btn-primary">
+                Continue Shopping
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            <div class="col-lg-8">
+
+                @foreach (var item in Model)
+                {
+                    <div class="card border-0 shadow-sm mb-3">
+
+                        <div class="card-body">
+
+                            <div class="row align-items-center">
+
+                                <div class="col-md-3 text-center">
+
+                                    @if (item.Image != null &&
+                                                                item.Image.Length > 0)
+                                    {
+                                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(item.Image)"
+                                             width="130"
+                                             height="130"
+                                             style="object-fit:contain;"
+                                             alt="@item.ProductName" />
+                                    }
+                                    else
+                                    {
+                                        <span>No Image</span>
+                                    }
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold">
+                                        @item.ProductName
+                                    </h5>
+
+                                    <p class="mb-1">
+                                        Price:
+                                        ₹@item.Price.ToString("N2")
+                                    </p>
+
+                                    <p class="mb-1">
+                                        Quantity:
+                                        @item.Quantity
+                                    </p>
+
+                                    <h6 class="text-success">
+                                        Total:
+                                        ₹@item.TotalPrice.ToString("N2")
+                                    </h6>
+
+                                </div>
+
+                                <div class="col-md-3 text-end">
+
+                                    <form asp-controller="User"
+                                          asp-action="RemoveFromCart"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="cartId"
+                                               value="@item.CartId" />
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Remove this product?');">
+                                            Remove
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h4 class="fw-bold mb-4">
+                            Price Summary
+                        </h4>
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span>Total Items</span>
+
+                            <span>
+                                @Model.Sum(x => x.Quantity)
+                            </span>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span>Delivery</span>
+
+                            <span class="text-success">
+                                Free
+                            </span>
+
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+
+                            <h5>Total Amount</h5>
+
+                            <h5 class="text-success">
+                                ₹@grandTotal.ToString("N2")
+                            </h5>
+
+                        </div>
+
+                        <form asp-controller="User"
+                              asp-action="BuyCart"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-success w-100 mt-4"
+                                    onclick="return confirm('Do you want to place this order?');">
+                                Buy Now
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <a asp-controller="User"
+           asp-action="Index"
+           class="btn btn-outline-secondary mt-4">
+            Continue Shopping
+        </a>
+    }
+
+</div>

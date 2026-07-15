@@ -1,0 +1,48 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@model EcommerceApp.Models.Product
+
+<h2>Add Product</h2>
+
+<form asp-controller="Admin"
+      asp-action="AddProduct"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label asp-for="ProductName"></label>
+        <input asp-for="ProductName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description"
+                  class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Price"></label>
+        <input asp-for="Price"
+               type="number"
+               step="0.01"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ImageFile">Product Image</label>
+
+        <input asp-for="ImageFile"
+               type="file"
+               accept="image/*"
+               class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save Product
+    </button>
+
+</form>

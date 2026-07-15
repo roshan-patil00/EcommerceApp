@@ -1,0 +1,385 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - E-Shop</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/EcommerceApp.styles.css"
+          asp-append-version="true" />
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f8fafc;
+            color: #1f2937;
+            padding-top: 76px;
+        }
+
+        .main-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
+            background: #111827;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+        }
+
+            .main-navbar .navbar-brand {
+                font-size: 26px;
+                font-weight: 800;
+                letter-spacing: 0.5px;
+            }
+
+            .main-navbar .nav-link {
+                color: rgba(255, 255, 255, 0.82);
+                font-weight: 500;
+                margin: 0 5px;
+                transition: 0.2s ease;
+            }
+
+                .main-navbar .nav-link:hover {
+                    color: #ffffff;
+                }
+
+        .search-box {
+            min-width: 280px;
+        }
+
+            .search-box .form-control {
+                border-radius: 10px;
+            }
+
+        .nav-action-btn {
+            border-radius: 10px;
+            padding: 8px 15px;
+            font-weight: 600;
+        }
+
+        .page-content {
+            min-height: calc(100vh - 250px);
+        }
+
+        .site-footer {
+            background: #111827;
+            color: #ffffff;
+            margin-top: 60px;
+            padding: 50px 0 20px;
+        }
+
+            .site-footer h5 {
+                font-weight: 700;
+                margin-bottom: 18px;
+            }
+
+            .site-footer p {
+                color: #9ca3af;
+            }
+
+            .site-footer a {
+                color: #d1d5db;
+                text-decoration: none;
+                transition: 0.2s ease;
+            }
+
+                .site-footer a:hover {
+                    color: #ffffff;
+                }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        @@media (max-width: 991px) {
+            body {
+                padding-top: 70px;
+            }
+
+            .main-navbar .navbar-collapse {
+                padding-top: 15px;
+                padding-bottom: 15px;
+            }
+
+            .search-box {
+                min-width: 100%;
+                margin-bottom: 12px;
+            }
+
+            .user-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+                .user-actions .btn {
+                    width: 100%;
+                }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+
+            <div class="container">
+
+                <a class="navbar-brand"
+                   asp-controller="User"
+                   asp-action="Index">
+                    E-Shop
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#userNavbar"
+                        aria-controls="userNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="userNavbar">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="User"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="User"
+                               asp-action="Index">
+                                Products
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="User"
+                               asp-action="Wishlist">
+                                Wishlist
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-controller="User"
+                               asp-action="Cart"
+                               class="nav-link">
+                                Cart
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="User"
+                               asp-action="MyOrders">
+                                My Orders
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <form class="d-flex search-box me-lg-3"
+                          asp-controller="User"
+                          asp-action="Index"
+                          method="get">
+
+                        <input class="form-control me-2"
+                               type="search"
+                               name="search"
+                               placeholder="Search products..."
+                               aria-label="Search" />
+
+                        <button class="btn btn-outline-light nav-action-btn"
+                                type="submit">
+                            Search
+                        </button>
+
+                    </form>
+
+                    <div class="d-flex gap-2 user-actions">
+
+                        @{
+                            var userName =
+                            Context.Session.GetString("UserName");
+                        }
+
+                        @if (Context.Session.GetInt32("UserId") != null)
+                        {
+                            <span class="navbar-text text-white me-2">
+                                Hello, @Context.Session.GetString("UserName")
+                            </span>
+
+                            <a asp-controller="Auth"
+                               asp-action="Logout"
+                               class="btn btn-danger">
+                                Logout
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Auth"
+                               asp-action="Login"
+                               class="btn btn-outline-light">
+                                Login
+                            </a>
+
+                            <a asp-controller="Auth"
+                               asp-action="Register"
+                               class="btn btn-primary">
+                                Register
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="page-content"
+          role="main">
+
+        @RenderBody()
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <h4 class="fw-bold">
+                        E-Shop
+                    </h4>
+
+                    <p>
+                        Your trusted shopping destination for quality
+                        products at affordable prices.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h5>Quick Links</h5>
+
+                    <p>
+                        <a asp-controller="User"
+                           asp-action="Index">
+                            Home
+                        </a>
+                    </p>
+
+                    <p>
+                        <a asp-controller="User"
+                           asp-action="Index">
+                            Products
+                        </a>
+                    </p>
+
+                    <p>
+                        <a asp-controller="User"
+                           asp-action="MyOrders">
+                            My Orders
+                        </a>
+                    </p>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Customer Service</h5>
+
+                    <p>
+                        <a asp-controller="User"
+                           asp-action="Cart">
+                            Cart
+                        </a>
+                    </p>
+
+                    <p>
+                        <a asp-controller="User"
+                           asp-action="Wishlist">
+                            Wishlist
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="#">
+                            Privacy Policy
+                        </a>
+                    </p>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Contact</h5>
+
+                    <p>Pune, Maharashtra</p>
+
+                    <p>support@eshop.com</p>
+
+                    <p>+91 98765 43210</p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                &copy; 2026 E-Shop. All rights reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
